@@ -10,25 +10,31 @@ public class Main {
         Scanner sc = new Scanner(System.in);
 
         int qtdAlunos;
+        String nome;
+        int idade;
         System.out.print("Quantos alunos serão cadastrados? ");
         qtdAlunos = sc.nextInt();
+        double[] notas = new double[3];
         Aluno[] listaAlunos = new Aluno[qtdAlunos];
         for (int i = 0; i < qtdAlunos; i++) {
 
             sc.nextLine();
-            listaAlunos[i] = new Aluno();
 
             System.out.println("Digite os dados do aluno:");
             System.out.print("Nome: ");
-            listaAlunos[i].nome = sc.nextLine();
+             nome = sc.nextLine();
             System.out.print("Idade: ");
-            listaAlunos[i].idade = sc.nextInt();
+             idade = sc.nextInt();
             System.out.println("Digite as 3 notas do aluno:");
             for (int z = 0; z < 3; z++) {
                 System.out.print("Nota " + (z + 1) + ": ");
-                listaAlunos[i].notas[z] = sc.nextDouble();
+                 notas[z] = sc.nextDouble();
             }
+            Aluno aluno = new Aluno(nome, idade, notas);
+            listaAlunos[i] = aluno;
         }
+
+
         for (Aluno listaAluno : listaAlunos) {
             System.out.println("___________________________");
             System.out.println("Nome: " + listaAluno.nome);

@@ -1,11 +1,15 @@
 package entities;
 
-public class Aluno {
+public class Aluno  {
     public String nome;
     public int idade;
-    public double[] notas = new double[3];
+    public double[] notas;
 
-
+    public Aluno(String nome, int idade, double[] notas) {
+        this.nome = nome;
+        this.idade = idade;
+        this.notas = notas;
+    }
     public double calcularMedia() {
         double media;
         media = (notas[0] + notas[1] + notas[2]) / 3.0;
